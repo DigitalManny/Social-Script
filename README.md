@@ -50,17 +50,6 @@ Page-originated bridge data is untrusted. The isolated script checks `event.sour
 
 No `tabs`, `activeTab`, `downloads`, clipboard, cookies, webRequest, or broad all-sites permission is requested. The panel queries tab IDs only; it never reads `tab.url` or `tab.title`. The content script supplies its own location. Host permissions authorize injection on the two supported sites. Toolbar opening follows the [Chrome sidePanel guidance](https://developer.chrome.com/docs/extensions/reference/api/sidePanel); direct isolated-world injection follows the [content script guidance](https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts).
 
-## Verification
-
-Run with Node.js 22+ (the extension itself needs no Node runtime):
-
-```powershell
-node --test
-node scripts/check.js
-```
-
-Tests cover parsing, timing, rolling deduplication, safe URLs, bridge validation, language preferences, TikTok video scoping, extractor fallbacks, translation, live rejection, worker reinitialization, session cache reuse, sender restrictions, and late responses after navigation. The checker validates the manifest’s file references, exact permissions, and JavaScript syntax. See [MANUAL_TESTS.md](MANUAL_TESTS.md) for actual browser verification.
-
 ## Platform limitations
 
 YouTube and TikTok’s caption metadata and undocumented player endpoints can change. Android InnerTube and signed URL capture are best-effort fallbacks, not guarantees of access. This extension does not generate PoT tokens or bypass login, geographic restrictions, consent, or bot checks. Some signed caption URLs may reject downloads from an extension or use unsupported CDN hosts; the extension reports failure rather than requesting more permissions. TikTok’s server-rendered data may not update for every SPA navigation; reload the video if its metadata is absent.
@@ -111,6 +100,3 @@ Social Script/
     ├── extractors.test.js
     ├── main.test.js
     └── worker.test.js
-```
-
-The installed `.agents/skills/chrome-extensions/` guidance and `skills-lock.json` are development resources, not extension runtime files.
