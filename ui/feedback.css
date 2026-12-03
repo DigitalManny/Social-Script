@@ -1,0 +1,4 @@
+[data-feedback="success"] { color: var(--accent); border-color: var(--accent); }
+.primary[data-feedback="success"] { color: #fff; background: #27724f; }
+[data-feedback="error"] { color: var(--error); border-color: var(--error); }
+@media (prefers-reduced-motion: no-preference) { [data-feedback] { transition: color .15s, border-color .15s; } }

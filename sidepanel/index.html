@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Social Script</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../ui/feedback.css">
+  <script type="module" src="panel.js"></script>
+</head>
+<body>
+  <header><img class="brand" src="../icons/icon128.png" alt="" width="40" height="40"><div><h1>Social Script</h1><p>From video to words.</p></div><span class="local">LOCAL</span></header>
+  <main>
+    <div class="heading"><span class="eyebrow">TRANSCRIPT</span><button id="retry" class="quiet" type="button">↻ Retry</button></div>
+    <p id="video" class="video">YouTube &amp; TikTok</p>
+    <div id="status" role="status" aria-live="polite">Open a video to get started.</div>
+    <section id="controls" aria-label="Transcript controls" hidden>
+      <label for="language">Caption language</label><select id="language"></select>
+      <form id="translate-form" hidden>
+        <label for="target">Translate to a language code</label>
+        <div class="row"><input id="target" placeholder="e.g. es, fr, ja" maxlength="30" aria-describedby="translation-help"><button type="submit">Translate</button></div>
+        <small id="translation-help">YouTube translation. Leave blank for original captions.</small>
+      </form>
+      <label class="check"><input type="checkbox" id="timestamps" checked> Show timestamps</label>
+    </section>
+    <div id="transcript" aria-label="Transcript" aria-busy="false"></div>
+    <section class="export" aria-label="Export transcript">
+      <button id="copy" class="primary" disabled>Copy transcript</button>
+      <div class="row"><label class="sr-only" for="format">Download format</label><select id="format"><option value="txt">Plain text (.txt)</option><option value="srt">SubRip (.srt)</option><option value="vtt">WebVTT (.vtt)</option><option value="pdf">PDF (.pdf)</option></select><button id="download" disabled>Download</button></div>
+    </section>
+    <details><summary>TikTok short link</summary><form id="link-form"><label for="short-link">Paste a shared link</label><input id="short-link" type="url" placeholder="https://vm.tiktok.com/…" required><button type="submit">Resolve &amp; open video</button></form></details>
+    <details><summary>Settings &amp; privacy</summary><label class="check"><input type="checkbox" id="debug"> Debug logging</label><p class="muted">Captions are fetched directly from the video platform and processed in your browser. No analytics or external backend. Session transcripts clear when the browser closes.</p></details>
+    <p id="feedback" role="status" aria-live="polite"></p>
+    <span id="feedback-announcement" class="sr-only" aria-live="polite"></span>
+  </main>
+  <footer>PASTE. DOWNLOAD. REPEAT.</footer>
+</body>
+</html>

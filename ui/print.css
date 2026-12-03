@@ -1,0 +1,4 @@
+body { font: 14px/1.5 system-ui, sans-serif; margin: 2cm; color: #111; }
+h1 { font-size: 22px; }
+p { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media print { #status { display: none; } }
