@@ -4,11 +4,10 @@ A local Manifest V3 Chrome extension for reading, copying, and downloading avail
 
 ## Load in Chrome
 
-1. Open `chrome://extensions` and enable **Developer mode**.
-2. Choose **Load unpacked** and select this `Social Script` folder (the folder containing `manifest.json`).
-3. Refresh any YouTube or TikTok tabs that were open before installation.
-4. Open a YouTube watch video, Short, or TikTok video, then click the Social Script toolbar icon. Pin the icon in Chrome’s Extensions menu if needed.
-5. Choose a caption language, optionally enter a YouTube translation language code, and copy or download the result.
+1. Open `chrome://extensions` and enable **Social Script**.
+2. Refresh any YouTube or TikTok tabs that were open before installation.
+3. Open a YouTube watch video, Short, or TikTok video, then click the Social Script toolbar icon. Pin the icon in Chrome’s Extensions menu if needed.
+4. Choose a caption language, optionally enter a YouTube translation language code, and copy or download the result.
 
 For TikTok short links, expand **TikTok short link** in the panel. The worker resolves the redirect and opens the canonical video page. Opening a short link normally in Chrome also works after it redirects to `www.tiktok.com`.
 
