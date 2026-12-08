@@ -36,6 +36,56 @@ Settings live in `chrome.storage.local`, without sync. Transcripts and current t
 
 Page-originated bridge data is untrusted. The isolated script checks `event.source`, origin, namespace, request ID, video ID, platform, and track schema. Caption URLs must match the permission allowlist; YouTube caption requests are restricted to `/api/timedtext`. Caption fetch redirects are rejected, and responses are limited to 4 MB. Only the bundled panel may request extraction or short-link resolution. No arbitrary fetch proxy is exposed to content scripts.
 
+## Privacy policy
+
+Last updated: December 8, 2026
+
+Social Script (“the extension”) is a Chrome extension that displays, copies, and exports captions that YouTube and TikTok make available for the video you are viewing.
+
+**Summary.** The extension has no backend, no accounts, and no analytics. The developer does not collect, receive, sell, or share your data. All processing happens locally in your browser.
+
+### What the extension reads
+
+When you open the side panel on a supported YouTube or TikTok page, the extension reads the information needed to show captions: the page address (to identify the video), the video’s caption track list and caption files, and, if you have opened it, the text of YouTube’s transcript panel.
+
+It does not read other tabs, your browsing history, account information, cookies, or form data.
+
+### Network requests
+
+To retrieve captions, the extension sends requests directly from your browser to YouTube, TikTok, and TikTok’s caption servers. These requests include the video ID, caption language, and caption URL. They omit cookies and credentials.
+
+If you paste a TikTok short link, the extension requests that link to follow its redirect to the video page.
+
+These requests go to the platforms, not to the developer, and are subject to the platforms’ own privacy policies. If you request a translation, YouTube performs it.
+
+### What is stored, and where
+
+- **Settings** (such as your timestamp preference) are kept in Chrome’s local extension storage on your device. They are not synced.
+
+- **Transcripts and tab state** are kept temporarily in Chrome’s session storage, along with a cache that expires after 30 minutes. This clears when you close Chrome, reload the extension, or disable it.
+
+- **Debug logging** is off by default. If you turn it on, the extension logs only technical details (method name, success or failure, and elapsed time) to your local browser console. It never logs caption text, page titles, URLs, or signed tokens.
+
+### Copying and downloading
+
+When you choose Copy or Download, the transcript goes to your clipboard or to a file on your device. The extension does not send it anywhere.
+
+### What the developer does not do
+
+The developer does not collect or have access to your data, does not sell or transfer user data to third parties, does not use data for advertising or unrelated purposes, and does not run remote code.
+
+### Children
+
+The extension does not knowingly collect data from anyone, including children.
+
+### Changes to this policy
+
+If this policy changes, the updated version and date will be posted at this URL.
+
+### Contact
+
+If you have any questions or concerns about this policy, please contact us via the Issues tab of this project’s GitHub repository, or by email at [digitalmanny850@gmail.com](mailto:digitalmanny850@gmail.com).
+
 ## Permissions
 
 | Permission | Reason |
