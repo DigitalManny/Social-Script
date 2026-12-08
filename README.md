@@ -4,11 +4,10 @@ A local Manifest V3 Chrome extension for reading, copying, and downloading avail
 
 ## Load in Chrome
 
-1. Open `chrome://extensions` and enable **Developer mode**.
-2. Choose **Load unpacked** and select this `Social Script` folder (the folder containing `manifest.json`).
-3. Refresh any YouTube or TikTok tabs that were open before installation.
-4. Open a YouTube watch video, Short, or TikTok video, then click the Social Script toolbar icon. Pin the icon in Chrome’s Extensions menu if needed.
-5. Choose a caption language, optionally enter a YouTube translation language code, and copy or download the result.
+1. Open `chrome://extensions` and enable **Social Script**.
+2. Refresh any YouTube or TikTok tabs that were open before installation.
+3. Open a YouTube watch video, Short, or TikTok video, then click the Social Script toolbar icon. Pin the icon in Chrome’s Extensions menu if needed.
+4. Choose a caption language, optionally enter a YouTube translation language code, and copy or download the result.
 
 For TikTok short links, expand **TikTok short link** in the panel. The worker resolves the redirect and opens the canonical video page. Opening a short link normally in Chrome also works after it redirects to `www.tiktok.com`.
 
@@ -100,17 +99,6 @@ If you have any questions or concerns about this policy, please contact us via t
 
 No `tabs`, `activeTab`, `downloads`, clipboard, cookies, webRequest, or broad all-sites permission is requested. The panel queries tab IDs only; it never reads `tab.url` or `tab.title`. The content script supplies its own location. Host permissions authorize injection on the two supported sites. Toolbar opening follows the [Chrome sidePanel guidance](https://developer.chrome.com/docs/extensions/reference/api/sidePanel); direct isolated-world injection follows the [content script guidance](https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts).
 
-## Verification
-
-Run with Node.js 22+ (the extension itself needs no Node runtime):
-
-```powershell
-node --test
-node scripts/check.js
-```
-
-Tests cover parsing, timing, rolling deduplication, safe URLs, bridge validation, language preferences, TikTok video scoping, extractor fallbacks, translation, live rejection, worker reinitialization, session cache reuse, sender restrictions, and late responses after navigation. The checker validates the manifest’s file references, exact permissions, and JavaScript syntax. See [MANUAL_TESTS.md](MANUAL_TESTS.md) for actual browser verification.
-
 ## Platform limitations
 
 YouTube and TikTok’s caption metadata and undocumented player endpoints can change. Android InnerTube and signed URL capture are best-effort fallbacks, not guarantees of access. This extension does not generate PoT tokens or bypass login, geographic restrictions, consent, or bot checks. Some signed caption URLs may reject downloads from an extension or use unsupported CDN hosts; the extension reports failure rather than requesting more permissions. TikTok’s server-rendered data may not update for every SPA navigation; reload the video if its metadata is absent.
@@ -161,6 +149,3 @@ Social Script/
     ├── extractors.test.js
     ├── main.test.js
     └── worker.test.js
-```
-
-The installed `.agents/skills/chrome-extensions/` guidance and `skills-lock.json` are development resources, not extension runtime files.

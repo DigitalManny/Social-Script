@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Script Privacy Policy</title>
+<meta name="description" content="Privacy policy for the Social Script Chrome extension.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #fbfbf9;
+    --fg: #1d1f24;
+    --muted: #5b6068;
+    --rule: #d9dbd6;
+    --accent: #1f5fae;
+    --callout-bg: #eef3f9;
+    --callout-rule: #1f5fae;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c;
+      --fg: #e8e9eb;
+      --muted: #a2a7ae;
+      --rule: #34383f;
+      --accent: #7db2f0;
+      --callout-bg: #1d2430;
+      --callout-rule: #7db2f0;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 1.0625rem/1.65 Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  }
+  main {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem 4rem;
+  }
+  h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+    margin: 0 0 .25rem;
+    letter-spacing: -.01em;
+  }
+  h2 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+    margin: 2.5rem 0 .5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+  p, ul { margin: .75rem 0; }
+  ul { padding-left: 1.25rem; }
+  li { margin: .5rem 0; }
+  .updated { color: var(--muted); margin: 0 0 2rem; }
+  .summary {
+    background: var(--callout-bg);
+    border-left: 4px solid var(--callout-rule);
+    padding: .25rem 1.25rem;
+    border-radius: 0 6px 6px 0;
+  }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  code {
+    font: .92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: color-mix(in srgb, var(--fg) 8%, transparent);
+    padding: .1em .3em;
+    border-radius: 3px;
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    .summary { background: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Social Script Privacy Policy</h1>
+  <p class="updated">Last updated: December 8, 2026</p>
+
+  <p>Social Script (“the extension”) is a Chrome extension that displays, copies, and exports captions that YouTube and TikTok make available for the video you are viewing.</p>
+
+  <div class="summary">
+    <p><strong>Summary.</strong> The extension has no backend, no accounts, and no analytics. The developer does not collect, receive, sell, or share your data. All processing happens locally in your browser.</p>
+  </div>
+
+  <h2>What the extension reads</h2>
+  <p>When you open the side panel on a supported YouTube or TikTok page, the extension reads the information needed to show captions: the page address (to identify the video), the video’s caption track list and caption files, and, if you have opened it, the text of YouTube’s transcript panel.</p>
+  <p>It does not read other tabs, your browsing history, account information, cookies, or form data.</p>
+
+  <h2>Network requests</h2>
+  <p>To retrieve captions, the extension sends requests directly from your browser to YouTube, TikTok, and TikTok’s caption servers. These requests include the video ID, caption language, and caption URL. They omit cookies and credentials.</p>
+  <p>If you paste a TikTok short link, the extension requests that link to follow its redirect to the video page.</p>
+  <p>These requests go to the platforms, not to the developer, and are subject to the platforms’ own privacy policies. If you request a translation, YouTube performs it.</p>
+
+  <h2>What is stored, and where</h2>
+  <ul>
+    <li><strong>Settings</strong> (such as your timestamp preference) are kept in Chrome’s local extension storage on your device. They are not synced.</li>
+    <li><strong>Transcripts and tab state</strong> are kept temporarily in Chrome’s session storage, along with a cache that expires after 30 minutes. This clears when you close Chrome, reload the extension, or disable it.</li>
+    <li><strong>Debug logging</strong> is off by default. If you turn it on, the extension logs only technical details (method name, success or failure, and elapsed time) to your local browser console. It never logs caption text, page titles, URLs, or signed tokens.</li>
+  </ul>
+
+  <h2>Copying and downloading</h2>
+  <p>When you choose Copy or Download, the transcript goes to your clipboard or to a file on your device. The extension does not send it anywhere.</p>
+
+  <h2>What the developer does not do</h2>
+  <p>The developer does not collect or have access to your data, does not sell or transfer user data to third parties, does not use data for advertising or unrelated purposes, and does not run remote code.</p>
+
+  <h2>Children</h2>
+  <p>The extension does not knowingly collect data from anyone, including children.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If this policy changes, the updated version and date will be posted at this URL.</p>
+
+  <h2>Contact</h2>
+  <p>If you have any questions or concerns about this policy, please contact us via the Issues tab of this project’s GitHub repository, or by email at <a href="mailto:digitalmanny850@gmail.com">digitalmanny850@gmail.com</a>.</p>
+</main>
+</body>
+</html>
