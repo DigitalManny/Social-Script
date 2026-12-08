@@ -5,5 +5,10 @@
 .export .row { min-width: 0; }
 #format { flex: 1 1 0; width: auto; min-width: 0; }
 #download { flex: 0 0 auto; text-align: center; }
-@media(prefers-color-scheme:dark){:root{--bg:#121a16;--surface:#1b2620;--text:#e2ebe5;--muted:#9cafa2;--line:#2d3d32;--accent:#70c896;--soft:#20372a;--error:#ffaaa0}.primary,.brand{color:#102319}}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#121a16;--surface:#1b2620;--text:#e2ebe5;--muted:#9cafa2;--line:#2d3d32;--accent:#70c896;--soft:#20372a;--error:#ffaaa0}:root:not([data-theme="light"]) .primary{color:#102319}}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme:dark; --bg:#121a16;--surface:#1b2620;--text:#e2ebe5;--muted:#9cafa2;--line:#2d3d32;--accent:#70c896;--soft:#20372a;--error:#ffaaa0; }
+:root[data-theme="dark"] .primary { color:#102319; }
+#dark-toggle { flex: 0 0 32px; width:32px; height:32px; padding:0; display:grid; place-items:center; font-size:20px; }
+@media(prefers-reduced-motion:no-preference){body{transition:background-color .2s,color .2s}}
 @media(prefers-reduced-motion:reduce){#status.loading:before{animation:none}}
